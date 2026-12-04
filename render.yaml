@@ -3,7 +3,7 @@ services:
     name: tv-mouse-x
     runtime: node
     plan: free
-    buildCommand: "true"
+    buildCommand: "unzip -o tv-mouse-x.zip && cp -R tv-mouse-x/public ./public && cp -R tv-mouse-x/agent ./agent && cp -R tv-mouse-x/test ./test"
     startCommand: node server.js
     envVars:
       - key: TRUST_PROXY
