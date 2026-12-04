@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV MOUSE X — TV</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/tv.css"></head><body>
+<header id="top">
+  <span class="brand"><span data-icon="logo"></span>TV MOUSE <b>X</b></span>
+  <span class="pill" id="status" data-s="wait"></span>
+  <span class="grow"></span>
+  <button class="btn" id="homeBtn" data-i18n-label="a_home"><span data-icon="home"></span></button>
+  <button class="btn" id="pairBtn"><span data-icon="qr"></span><span data-i18n="pair"></span></button>
+  <button class="btn" id="fsBtn"><span data-icon="full"></span><span data-i18n="fullscreen"></span></button>
+  <button class="btn" data-lang-btn></button>
+  <button class="btn danger" id="kickBtn" hidden><span data-icon="power"></span><span data-i18n="disconnect"></span></button>
+</header>
+<main id="stage"></main>
+<div id="pairing" class="overlay">
+  <div class="glass pairbox">
+    <div class="qrside"><canvas id="qr" width="10" height="10"></canvas><p data-i18n="scan"></p></div>
+    <div class="codeside">
+      <p class="muted" data-i18n="orCode"></p><p id="url" dir="ltr"></p>
+      <p class="muted" data-i18n="code"></p><p id="code" dir="ltr">••• •••</p>
+      <p class="pill" id="pairStatus" data-s="wait" data-i18n="waitingPhone"></p>
+      <label class="check"><input type="checkbox" id="disc"><span data-i18n="discoverable"></span></label>
+      <div class="row"><button class="btn primary" id="explore" data-i18n="explore"></button><button class="btn" id="renew" data-i18n="newSession"></button></div>
+    </div>
+  </div>
+</div>
+<div id="approve" class="overlay" hidden><div class="glass dialog" role="alertdialog">
+  <h2 id="reqName"></h2><p data-i18n="wantsControl"></p>
+  <div class="row"><button class="btn danger" id="denyBtn" data-i18n="deny"></button><button class="btn primary" id="allowBtn" data-i18n="allow"></button></div>
+</div></div>
+<button id="sound" class="btn primary" hidden data-i18n="enableSound"></button>
+<div id="ctx" class="glass" hidden></div>
+<div id="cursor" hidden></div><div id="laser" hidden></div>
+<script src="vendor/qrcode.js"></script><script src="js/common.js"></script><script src="js/settings-ui.js"></script><script src="js/tv-apps.js"></script><script src="js/tv.js"></script></body></html>
